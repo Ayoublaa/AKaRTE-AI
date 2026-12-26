@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- DONNEES SYNTHETIQUES : aucun scan reel -->
+<nmaprun scanner="nmap" args="DONNEES SYNTHETIQUES" start="1767225600" version="synthetique">
+<host>
+<status state="up"/>
+<address addr="203.0.113.10" addrtype="ipv4"/>
+<hostnames><hostname name="web.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh" product="OpenSSH" version="8.4p1"/>
+</port>
+<port protocol="tcp" portid="80">
+<state state="open"/>
+<service name="http" product="Apache httpd" version="2.4.38"/>
+</port>
+<port protocol="tcp" portid="443">
+<state state="open"/>
+<service name="https" product="Apache httpd" version="2.4.38"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="203.0.113.21" addrtype="ipv4"/>
+<hostnames><hostname name="ftp.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="21">
+<state state="open"/>
+<service name="ftp" product="ProFTPD" version="1.3.5"/>
+</port>
+<port protocol="tcp" portid="23">
+<state state="open"/>
+<service name="telnet" product="Linux telnetd"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="198.51.100.11" addrtype="ipv4"/>
+<hostnames><hostname name="bdd.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh" product="OpenSSH" version="8.4p1"/>
+</port>
+<port protocol="tcp" portid="3306">
+<state state="open"/>
+<service name="mysql" product="MySQL" version="5.7.33"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="198.51.100.12" addrtype="ipv4"/>
+<hostnames><hostname name="fichiers.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="139">
+<state state="open"/>
+<service name="netbios-ssn" product="Samba smbd"/>
+</port>
+<port protocol="tcp" portid="445">
+<state state="open"/>
+<service name="microsoft-ds" product="Samba smbd" version="4.9.5"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="198.51.100.13" addrtype="ipv4"/>
+<hostnames><hostname name="app.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh" product="OpenSSH" version="7.9p1"/>
+</port>
+<port protocol="tcp" portid="8080">
+<state state="open"/>
+<service name="http-proxy" product="Apache Tomcat" version="9.0.31"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="192.0.2.5" addrtype="ipv4"/>
+<hostnames><hostname name="admin.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh" product="OpenSSH" version="8.4p1"/>
+</port>
+<port protocol="tcp" portid="53">
+<state state="open"/>
+<service name="domain" product="ISC BIND" version="9.11.5"/>
+</port>
+<port protocol="tcp" portid="5900">
+<state state="open"/>
+<service name="vnc" product="VNC"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+</nmaprun>

@@ -1,0 +1,15 @@
+{
+  "laboratoire": [
+    { "nom": "WebSploit", "exposition": 2,
+      "adresses": ["10.6.6.11/32", "10.6.6.12/32", "10.6.6.13/32", "10.6.6.100/32"] },
+    { "nom": "SA", "exposition": 2,
+      "adresses": ["10.5.5.12/32", "10.5.5.13/32", "10.5.5.15/32"] },
+    { "nom": "DMZ-SA", "exposition": 3, "adresses": ["192.168.0.10/32"] },
+    { "nom": "Bridge", "exposition": 2, "adresses": ["172.17.0.2/32"] }
+  ],
+  "synthetique": [
+    { "nom": "DMZ", "exposition": 3, "adresses": ["203.0.113.0/24"] },
+    { "nom": "Serveurs", "exposition": 2, "adresses": ["198.51.100.0/24"] },
+    { "nom": "Administration", "exposition": 1, "adresses": ["192.0.2.0/24"] }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}{% endblock %} · AKaRTE AI</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<aside class="barre">
+  <a class="marque" href="{{ url_for('vues.accueil') }}">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34">
+    <span>AKaRTE AI<small>From Observations to Evidence</small></span></a>
+  <nav aria-label="Navigation principale">
+  {% for point, nom in [('accueil','Vue d’ensemble'),('inventaire','Inventaire'),('carte','Carte'),('validation','Validation'),('benchmark','Benchmark')] %}
+    <a href="{{ url_for('vues.' ~ point) }}" {% if request.endpoint == 'vues.' ~ point %}aria-current="page"{% endif %}>{{ nom }}</a>
+  {% endfor %}
+    <a class="separe" href="{{ url_for('vues.echanges') }}" {% if request.endpoint == 'vues.echanges' %}aria-current="page"{% endif %}>Importer et préparer</a>
+  </nav>
+  <form class="jeu" method="post" action="{{ url_for('vues.changer_jeu') }}">
+    <input type="hidden" name="jeu_actuel" value="{{ jeu.id }}"><input type="hidden" name="jeton" value="{{ session.jeton }}">
+    <label for="jeu">Jeu de données</label>
+    <select id="jeu" name="jeu" data-envoi-auto>
+      {% for j in jeux %}<option value="{{ j.id }}" {% if j.id == jeu.id %}selected{% endif %}>{{ j.nom }}</option>{% endfor %}
+    </select>
+    <noscript><button>Changer</button></noscript>
+  </form>
+</aside>
+<main id="contenu">
+  {% if jeu.origine == 'synthetique' %}<p class="bandeau"><strong>Données synthétiques.</strong> Elles servent au développement et à la démonstration, pas de preuves expérimentales.</p>{% endif %}
+  <header class="tete"><h1>{{ self.titre() }}</h1>{% block actions %}{% endblock %}</header>
+  <div aria-live="polite">{% for genre, texte in get_flashed_messages(with_categories=true) %}<p class="message {{ genre }}">{{ texte }}</p>{% endfor %}</div>
+  {% block contenu %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

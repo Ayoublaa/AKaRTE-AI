@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- DONNEES SYNTHETIQUES : aucun scan reel -->
+<nmaprun scanner="nmap" args="DONNEES SYNTHETIQUES" start="1767229200" version="synthetique">
+<host>
+<status state="up"/>
+<address addr="203.0.113.10" addrtype="ipv4"/>
+<hostnames><hostname name="web.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh"/>
+</port>
+<port protocol="tcp" portid="80">
+<state state="open"/>
+<service name="http"/>
+</port>
+<port protocol="tcp" portid="443">
+<state state="open"/>
+<service name="https"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="203.0.113.21" addrtype="ipv4"/>
+<hostnames><hostname name="ftp.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="21">
+<state state="open"/>
+<service name="ftp"/>
+</port>
+<port protocol="tcp" portid="23">
+<state state="open"/>
+<service name="telnet"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="198.51.100.11" addrtype="ipv4"/>
+<hostnames><hostname name="bdd.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open"/>
+<service name="ssh"/>
+</port>
+<port protocol="tcp" portid="3306">
+<state state="open"/>
+<service name="mysql"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+<host>
+<status state="up"/>
+<address addr="198.51.100.12" addrtype="ipv4"/>
+<hostnames><hostname name="fichiers.exemple.invalid" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="139">
+<state state="open"/>
+<service name="netbios-ssn"/>
+</port>
+<port protocol="tcp" portid="445">
+<state state="open"/>
+<service name="microsoft-ds"/>
+</port>
+<port protocol="tcp" portid="9999">
+<state state="closed"/>
+</port>
+</ports>
+</host>
+</nmaprun>

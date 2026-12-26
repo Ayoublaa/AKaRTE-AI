@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% import '_outils.html' as u with context %}
+{% block titre %}Preuve {{ o.uid }}{% endblock %}
+{% block actions %}<a class="bouton second" href="{{ url_for('vues.carte') }}#{{ o.uid }}">Voir sur la carte</a>{% endblock %}
+{% block contenu %}
+<section class="carte-bloc"><h2>{{ o.service or 'Service inconnu' }} sur {{ o.nom or o.ip }}</h2>
+<dl class="fiche"><dt>Adresse</dt><dd class="mono">{{ o.ip }}, port {{ o.port }}/{{ o.proto }}</dd><dt>Version observée</dt><dd>{{ [o.produit, o.version]|select|join(' ') or 'non identifiée' }}</dd><dt>Priorité</dt><dd>{{ u.niveau(o) }} {{ o.justification }}</dd><dt>Recommandation</dt><dd>{{ o.recommandation }}</dd></dl></section>
+{% for p in preuves %}<section class="carte-bloc"><h2>{{ p.nom }}, ligne {{ p.ligne }}</h2>
+<p>{% if p.integre %}<span class="puce s-confirme">Intégrité vérifiée</span>{% else %}<span class="puce s-incorrect">Fichier absent ou modifié</span>{% endif %} Collecte : {{ p.collecte_le|date }}</p>
+<pre class="extrait">{% for n, t, cible in p.extrait %}<span {% if cible %}class="cible"{% endif %}><i>{{ n }}</i>{{ t }}</span>{% endfor %}</pre>
+<p class="doux mono">SHA-256 {{ p.sha256 }}</p></section>{% endfor %}{% endblock %}

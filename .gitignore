@@ -1,0 +1,44 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local database, session key and imported evidence: never publish
+instance/
+*.db
+*.db-*
+*.sqlite*
+cle_session
+
+# Laboratory data, evidence and signed documents
+Evidence/
+data/laboratoire/
+*.gnmap
+*.nmap
+*.xml
+!data/sample/synthetique_*.xml
+D0*
+*signe*.pdf
+*signed*.pdf
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Internal notes, backups and temporary files
+CLAUDE.md
+.claude/
+_transfert/
+_sauvegarde*/
+SECOURS_A_DEPOSER/
+*.bak
+*.tmp
+~$*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

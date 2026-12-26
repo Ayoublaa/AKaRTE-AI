@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% import '_outils.html' as u with context %}
+{% block titre %}Vue d’ensemble{% endblock %}
+{% block contenu %}
+{% if not obs %}{{ u.vide('Aucune observation dans ce jeu', 'Importez un export XML de Nmap pour construire l’inventaire et la carte.') }}{% else %}
+<section class="chaine" aria-label="Chaîne de traçabilité">
+  <a href="{{ url_for('vues.echanges') }}"><b>{{ sources|length }}</b><span>fichiers sources</span></a>
+  <a href="{{ url_for('vues.inventaire') }}"><b>{{ nb_preuves }}</b><span>lignes de preuve</span></a>
+  <a href="{{ url_for('vues.inventaire') }}"><b>{{ obs|length }}</b><span>services sur {{ nb_actifs }} hôtes</span></a>
+  <a href="{{ url_for('vues.validation') }}"><b>{{ nb_aff }}</b><span>affirmations de l’IA</span></a>
+  <a href="{{ url_for('vues.validation') }}"><b>{{ nb_aff - statuts.en_attente }}</b><span>affirmations vérifiées</span></a>
+</section>
+<div class="deux">
+<section class="carte-bloc">
+  <h2>Points d’entrée à traiter en premier</h2>
+  <ol class="priorites">{% for o in priorites %}
+    <li><a href="{{ url_for('vues.preuve', obs_id=o.id) }}"><strong>{{ o.service or 'inconnu' }} <span class="mono">{{ o.port }}/{{ o.proto }}</span></strong><span>{{ o.nom or o.ip }}, segment {{ o.segment }}</span></a>{{ u.niveau(o) }}</li>{% endfor %}
+  </ol>
+</section>
+<div>
+<section class="carte-bloc">
+  <h2>État de la validation</h2>
+  {% if nb_aff %}<div class="barre-statuts" aria-hidden="true">{% for s, n in statuts.items() if n %}<i class="s-{{ s }}" style="flex:{{ n }}"></i>{% endfor %}</div>
+  <ul class="legende">{% for s, n in statuts.items() %}<li><i class="s-{{ s }}"></i>{{ STATUTS[s] }}<b>{{ n }}</b></li>{% endfor %}</ul>
+  {% else %}<p class="doux">Aucune analyse d’IA importée.</p>{% endif %}
+</section>
+<section class="carte-bloc">
+  <h2>Répartition des priorités</h2>
+  <ul class="legende">{% for n, total in niveaux.items() %}<li><i class="n-{{ n }}"></i>{{ NIVEAUX[n] }}<b>{{ total }}</b></li>{% endfor %}</ul>
+</section></div></div>
+<section class="carte-bloc">
+  <h2>Fichiers sources</h2>
+  <div class="defile"><table><thead><tr><th>Fichier</th><th>Type</th><th>Collecte</th><th>Import</th><th>SHA-256</th></tr></thead><tbody>
+  {% for s in sources %}<tr><td>{{ s.nom }}</td><td>{{ 'Scan Nmap' if s.type == 'nmap' else 'Profil fictif' }}</td><td>{{ s.collecte_le|date if s.collecte_le else 'sans objet' }}</td><td>{{ s.importe_le|date }}</td><td class="mono" title="{{ s.sha256 }}">{{ s.sha256[:16] }}…</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>{% endif %}{% endblock %}

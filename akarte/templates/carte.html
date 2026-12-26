@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% import '_outils.html' as u with context %}
+{% block titre %}Carte de la surface d’attaque{% endblock %}
+{% block contenu %}
+{% if not obs %}{{ u.vide('Carte vide', 'La carte se construit à partir des scans importés.') }}{% else %}
+<div class="outils-carte">
+  <fieldset><legend>Priorités affichées</legend>{% for n, nom in NIVEAUX.items() %}<label><input type="checkbox" value="{{ n }}" checked data-niveau><i class="forme n-{{ n }}"></i>{{ nom }} <b>{{ niveaux[n] }}</b></label>{% endfor %}</fieldset>
+  <label class="recherche">Rechercher <input type="search" id="cherche" placeholder="ftp, 445, web…"></label>
+  <label>Segment<select id="segment"><option value="">Tous</option>{% for s in segments %}<option>{{ s }}</option>{% endfor %}</select></label>
+  <p class="compte" role="status"><strong id="compte">{{ obs|length }}</strong> sur {{ obs|length }} services</p>
+</div>
+<div class="zone-carte"><div class="cadre-graphe"><div id="graphe" tabindex="0" role="application" aria-label="Carte des segments, hôtes et services. Flèches pour passer d’un service à l’autre, Entrée pour ouvrir la preuve." aria-describedby="aide-carte"></div>
+<div class="zoom"><button type="button" id="plus" aria-label="Agrandir">+</button><button type="button" id="moins" aria-label="Réduire">−</button><button type="button" id="recentrer">Recentrer</button></div>
+<p id="aucun" class="sans-resultat" hidden>Aucun service ne correspond à ces critères.</p></div>
+<aside id="detail" class="carte-bloc" aria-live="polite"><h2>Détail</h2><p class="doux">Sélectionnez un hôte ou un service pour voir sa priorité et sa preuve.</p></aside></div>
+<p class="doux" id="aide-carte">Au clavier : flèches pour parcourir les services affichés, Entrée pour ouvrir la preuve, + et − pour le zoom. Version tableau : <a href="{{ url_for('vues.inventaire') }}">inventaire complet</a>.</p>
+<script type="application/json" id="donnees">{{ donnees|tojson }}</script>{% endif %}{% endblock %}
+{% block scripts %}{% if obs %}<script src="{{ url_for('static', filename='vendor/cytoscape.min.js') }}"></script><script src="{{ url_for('static', filename='carte.js') }}"></script>{% endif %}{% endblock %}

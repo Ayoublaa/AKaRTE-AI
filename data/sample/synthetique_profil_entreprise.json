@@ -1,0 +1,26 @@
+{
+  "fictif": true,
+  "entreprise": "Exemple Logistique (entreprise fictive)",
+  "elements": [
+    {
+      "type": "Domaine",
+      "valeur": "exemple.invalid",
+      "provenance": "Fiche fictive, section 1"
+    },
+    {
+      "type": "Activité",
+      "valeur": "Transport et entreposage",
+      "provenance": "Fiche fictive, section 1"
+    },
+    {
+      "type": "Technologie",
+      "valeur": "Offre d'emploi fictive citant Apache et MySQL",
+      "provenance": "Fiche fictive, section 2"
+    },
+    {
+      "type": "Contact",
+      "valeur": "contact@exemple.invalid",
+      "provenance": "Fiche fictive, section 3"
+    }
+  ]
+}

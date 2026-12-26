@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% import '_outils.html' as u with context %}
+{% block titre %}Inventaire{% endblock %}
+{% block actions %}{% if obs %}<a class="bouton second" href="{{ url_for('vues.exporter', genre='inventaire') }}">Exporter en CSV</a>{% endif %}{% endblock %}
+{% block contenu %}
+{% if not obs %}{{ u.vide('Inventaire vide', 'Les hôtes et services apparaîtront ici après l’import d’un scan.') }}{% else %}
+<p class="intro">Priorité = exposition du segment × impact potentiel du service. C’est une règle de tri interne, pas un score CVSS.</p>
+<div class="outils" data-filtres="#services"><label class="recherche">Rechercher <input type="search" data-mot placeholder="hôte, port, service, version"></label>
+<label>Priorité<select data-critere="niveau"><option value="">Toutes</option>{% for n, nom in NIVEAUX.items() %}<option value="{{ n }}">{{ nom }}</option>{% endfor %}</select></label>
+<label>Segment<select data-critere="segment"><option value="">Tous</option>{% for s in segments %}<option>{{ s }}</option>{% endfor %}</select></label>
+<button class="bouton second" type="button" data-effacer>Effacer</button><p class="compte" role="status"><strong data-compte>{{ obs|length }}</strong> sur {{ obs|length }} services</p></div>
+<div class="defile carte-bloc"><table id="services"><thead><tr><th>Priorité</th><th>Hôte</th><th>Segment</th><th>Port</th><th>Service</th><th>Version</th><th>Preuves</th></tr></thead><tbody>
+{% for o in obs %}<tr data-niveau="{{ o.niveau }}" data-segment="{{ o.segment }}"><td title="{{ o.justification }}">{{ u.niveau(o) }}</td><td><strong>{{ o.nom or o.ip }}</strong><small>{{ o.alias }} · {{ o.ip }}</small></td><td>{{ o.segment }}</td><td class="mono">{{ o.port }}/{{ o.proto }}</td><td>{{ o.service or 'inconnu' }}</td><td>{{ [o.produit, o.version]|select|join(' ') or 'non identifiée' }}{% if o.conflit %} <span class="puce n-moyenne">Conflit</span>{% endif %}</td><td><a href="{{ url_for('vues.preuve', obs_id=o.id) }}">{{ o.uid }}</a><small>{{ o.nb_preuves }} ligne{{ 's' if o.nb_preuves > 1 }}</small></td></tr>{% endfor %}
+</tbody></table><p class="sans-resultat" data-aucun hidden>Aucun service ne correspond à ces critères.</p></div>{% endif %}
+{% if profil %}<section class="carte-bloc"><h2>Reconnaissance passive : profil d’entreprise fictive</h2>
+<div class="defile"><table><thead><tr><th>Type</th><th>Information</th><th>Provenance</th></tr></thead><tbody>{% for e in profil %}<tr><td>{{ e.type }}</td><td>{{ e.valeur }}</td><td>{{ e.provenance }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

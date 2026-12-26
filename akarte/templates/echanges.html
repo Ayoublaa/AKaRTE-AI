@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block titre %}Importer et préparer{% endblock %}
+{% macro envoi(genre, titre, texte, accepte, bouton) %}<section class="carte-bloc"><h2>{{ titre }}</h2><p class="doux">{{ texte }}</p>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('vues.importer', genre=genre) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><label>Fichier<input type="file" name="fichier" accept="{{ accepte }}" required></label><button class="bouton">{{ bouton }}</button></form></section>{% endmacro %}
+{% block contenu %}
+<p class="intro">Jeu actif : <strong>{{ jeu.nom }}</strong>. {% if jeu.origine == 'laboratoire' %}Un scan n’est accepté que si toutes ses adresses sont dans le périmètre autorisé.{% endif %}</p>
+<div class="trois">{{ envoi('nmap','Scan Nmap','Export XML (option -oX). L’original est conservé avec son empreinte.','.xml','Importer le scan') }}
+{{ envoi('profil','Profil fictif','Fichier JSON de l’entreprise fictive.','.json','Importer le profil') }}
+{{ envoi('reference','Référence humaine','Établie avant l’évaluation. Elle est figée après import.','.csv,.json','Figer la référence') }}</div>
+{% if obs %}<section class="carte-bloc"><h2>Données anonymisées</h2><p>L’humain (A) et l’IA (B) reçoivent le même contenu. Pour l’IA, utilisez une conversation neuve, sans mémoire.</p><p><a class="bouton second" href="{{ url_for('vues.exporter', genre='donnees') }}">Télécharger les données pour l’analyse humaine</a></p>
+<textarea id="paquet" class="mono" rows="10" readonly aria-label="Prompt et données anonymisées">{{ prompt }}</textarea><button class="bouton" type="button" data-copier="#paquet">Copier le prompt et les données</button>
+<h3>Informations volontairement exclues</h3><dl class="fiche">{% for nom, raison in exclus %}<dt>{{ nom }}</dt><dd>{{ raison }}</dd>{% endfor %}</dl></section>{% endif %}
+<section class="carte-bloc"><h2>Importer une analyse</h2><p class="doux">Analyse humaine : <a href="{{ url_for('static', filename='modele_inventaire.csv') }}" download>modèle CSV à remplir</a>. La colonne hote accepte l’adresse IP ou l’alias.</p><form class="grille" method="post" enctype="multipart/form-data" action="{{ url_for('vues.importer', genre='analyse') }}"><input type="hidden" name="jeton" value="{{ session.jeton }}">
+<label>Approche<select name="approche"><option value="A">A · analyse classique</option><option value="B">B · IA brute</option></select></label>
+<label>Analyste<select name="analyste">{% if jeu.origine == 'synthetique' %}<option>Données synthétiques</option>{% endif %}{% for v in VALIDATEURS %}<option>{{ v }}</option>{% endfor %}</select></label>
+<label>Modèle d’IA (approche B)<input name="modele" placeholder="nom et version exacts"></label>
+<label>Durée mesurée, en minutes<input name="minutes" inputmode="decimal"></label>
+<label class="large">Prompt utilisé, ou nom de sa version<input name="prompt" placeholder="prompt_synthese_v2"></label>
+<label class="large">Fichier CSV (humain) ou JSON (IA)<input type="file" name="fichier" accept=".csv,.json,.txt"></label>
+<label class="large">Ou réponse collée telle quelle<textarea name="brut" rows="5" class="mono"></textarea></label><button class="bouton">Importer l’analyse</button></form></section>{% endblock %}

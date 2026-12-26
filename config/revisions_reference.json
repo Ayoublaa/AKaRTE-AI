@@ -1,0 +1,8 @@
+{
+  "source": "Référence humaine de chaque jeu, comparée à sa version avant révision (fichiers non publiés)",
+  "note": "Priorité donnée par la référence AVANT sa révision. Les services absents de cette liste n'ont pas changé.",
+  "jeux": {
+    "Laboratoire, jeu 1": {"H01:111/tcp": "elevee", "H01:139/tcp": "moyenne", "H01:445/tcp": "moyenne"},
+    "Laboratoire, jeu 2": {"H01:8787/tcp": "faible", "H03:9001/tcp": "moyenne"}
+  }
+}

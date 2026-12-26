@@ -1,0 +1,36 @@
+{% extends 'base.html' %}{% import '_outils.html' as u with context %}
+{% block titre %}Validation humaine{% endblock %}
+{% block actions %}{% if analyse %}<a class="bouton second" href="{{ url_for('vues.exporter', genre='validation') }}">Exporter en CSV</a>{% endif %}{% endblock %}
+{% block contenu %}
+{% if not analyse %}{{ u.vide('Aucune analyse d’IA à valider', 'Importez la réponse JSON de l’IA (approche B).') }}{% else %}
+<p class="intro">Le contrôle automatique compare chaque affirmation aux données. Il signale, mais seule votre décision compte.</p>
+<form class="filtres" method="get">
+  <label>Analyse<select name="analyse" data-envoi-auto>{% for a in analyses %}<option value="{{ a.id }}" {% if a.id == analyse.id %}selected{% endif %}>n° {{ a.id }} · {{ a.modele }}</option>{% endfor %}</select></label>
+  {% for champ, nom, choix in [('statut','Décision',STATUTS),('controle','Contrôle automatique',CONTROLES),('nature','Nature',NATURES)] %}
+  <label>{{ nom }}<select name="{{ champ }}" data-envoi-auto><option value="">Toutes</option>{% for c, v in choix.items() %}<option value="{{ c }}" {% if filtres[champ] == c %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% endfor %}
+  <noscript><button>Filtrer</button></noscript>
+</form>
+<p class="compte"><strong>{{ total - statuts.en_attente }} / {{ total }}</strong> affirmations décidées, {{ affs|length }} affichée{{ 's' if affs|length > 1 }}.</p>
+{% for a in affs %}<article class="affirmation" id="a{{ a.id }}">
+  <div class="aff-texte"><p class="etiquettes"><span class="mono">{{ a.uid }}</span><span class="nature">{{ NATURES[a.nature] }}</span>{% if a.origine == 'ajout_humain' %}<span class="nature">Ajout humain</span>{% endif %}</p>
+    <blockquote>{{ a.texte }}</blockquote>{% if a.priorite %}<p class="doux">Priorité proposée : {{ NIVEAUX[a.priorite]|lower }}</p>{% endif %}
+    <p class="signal c-{{ a.controle }}"><strong>{{ CONTROLES[a.controle] }}.</strong> {{ a.controle_detail }}</p>
+    <p class="doux">Preuves citées : {% for c in a.citees %}{% if c in obs_par_uid %}<a href="{{ url_for('vues.preuve', obs_id=obs_par_uid[c].id) }}">{{ c }}</a>{% else %}<s>{{ c }}</s>{% endif %}{{ ', ' if not loop.last }}{% else %}aucune{% endfor %}</p>
+  </div>
+  <div class="aff-decision"><p><span class="puce s-{{ a.statut }}">{{ STATUTS[a.statut] }}</span></p>
+  {% for d in a.historique %}<p class="historique"><strong>{{ STATUTS[d.statut] }}</strong> par {{ d.validateur }}, {{ d.decide_le|date }}<br>{{ d.justification }}{% if d.correction %}<br>Correction : {% for c, v in d.correction.items() %}{{ c }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>{% endfor %}
+  <details><summary>{{ 'Revoir la décision' if a.historique else 'Décider' }}</summary>
+  <form method="post" action="{{ url_for('vues.decider', aff_id=a.id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}">
+    {% for f, v in filtres.items() %}<input type="hidden" name="f_{{ f }}" value="{{ v }}">{% endfor %}
+    <label>Décision<select name="statut" required><option value="">Choisir</option>{% for c, v in STATUTS.items() %}<option value="{{ c }}">{{ v }}</option>{% endfor %}</select></label>
+    <label>Type d’erreur<select name="type_erreur">{% for c, v in ERREURS.items() %}<option value="{{ c }}">{{ v }}</option>{% endfor %}</select></label>
+    <label class="large">Justification<textarea name="justification" rows="2" required minlength="5"></textarea></label>
+    {% if a.port %}<fieldset class="large"><legend>Correction éventuelle</legend>{% for c in ['hote','port','service','version'] %}<label>{{ {'hote':'Hôte','port':'Port','service':'Service','version':'Version'}[c] }}<input name="corr_{{ c }}" placeholder="{{ a[c] or '' }}"></label>{% endfor %}<label>Priorité<select name="corr_priorite"><option value="">Inchangée</option>{% for c, v in NIVEAUX.items() %}<option value="{{ c }}">{{ v }}</option>{% endfor %}</select></label></fieldset>{% endif %}
+    <label>Validateur<select name="validateur" required><option value="">Choisir</option>{% for v in VALIDATEURS %}<option>{{ v }}</option>{% endfor %}</select></label>
+    <button class="bouton">Enregistrer la décision</button></form></details></div>
+</article>{% else %}<p class="doux">Aucune affirmation ne correspond à ces filtres.</p>{% endfor %}
+<div class="deux"><section class="carte-bloc"><h2>Ajouter une omission</h2><p class="doux">Un service présent dans les données, mais oublié par l’IA.</p>
+<form method="post" action="{{ url_for('vues.omission', analyse_id=analyse.id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><label>Observation<input name="uid" placeholder="OBS-0004" required></label><label>Priorité<select name="priorite"><option value="">Non renseignée</option>{% for c, v in NIVEAUX.items() %}<option value="{{ c }}">{{ v }}</option>{% endfor %}</select></label><label>Validateur<select name="validateur" required><option value="">Choisir</option>{% for v in VALIDATEURS %}<option>{{ v }}</option>{% endfor %}</select></label><button class="bouton second">Ajouter l’omission</button></form></section>
+<section class="carte-bloc"><h2>Durée de validation</h2><p class="doux">Valeur actuelle : {{ analyse.duree_validation_s|duree }}. Mesurez-la au chronomètre.</p>
+<form method="post" action="{{ url_for('vues.duree_validation', analyse_id=analyse.id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><label>Minutes<input name="minutes" inputmode="decimal" required></label><button class="bouton second">Enregistrer la durée</button></form></section></div>
+{% endif %}{% endblock %}

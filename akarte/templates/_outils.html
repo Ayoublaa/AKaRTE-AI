@@ -1,0 +1,2 @@
+{% macro niveau(o) %}<span class="puce n-{{ o.niveau }}">{{ NIVEAUX[o.niveau] }} · {{ o.score }}</span>{% endmacro %}
+{% macro vide(titre, texte) %}<div class="vide"><h2>{{ titre }}</h2><p>{{ texte }}</p><a class="bouton" href="{{ url_for('vues.echanges') }}">Importer des données</a></div>{% endmacro %}
