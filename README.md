@@ -151,7 +151,7 @@ Please read these results with care:
 
 - Two evaluators, one model and small datasets: the results are descriptive and do not show that one approach is better.
 - Finding 100% of the services is a ceiling effect, because the data were already structured.
-- Five reference priorities were revised after questions from Claude, which knew the ChatGPT answers. This is why both agreement values are shown.
+- Five reference priorities were revised after questions from an AI writing assistant, which knew the ChatGPT answers. This is why both agreement values are shown.
 - In dataset 2, two AI priorities confirmed by the human reviewer were later contradicted by the reference. This is compatible with automation bias but does not demonstrate it.
 - In dataset 2, a short announcement message preceded the prompt.
 - Only TCP ports were studied. The repeatability of the model was not measured.
@@ -162,13 +162,15 @@ Raw laboratory data and original evidence are not published here.
 
 - **Data minimisation**: only aliases, zones, ports, protocols, services and versions are sent. Anonymisation is imperfect, because a rare version can still identify a system.
 - **Human control**: the automatic check flags problems but never decides.
-- **Disclosure**: Claude and Claude Code generated the code, document drafts and part of the documentation. ChatGPT produced the summaries studied in the experiments. The authors ran the laboratory collection, the analyses, the validations and the reference.
+- **Disclosure**: the authors defined the requirements, then ran the laboratory collection, the analyses, the validations and the reference. The code, the document drafts and part of the documentation were generated with Claude and Claude Code. ChatGPT produced the summaries studied in the experiments.
 - **Next improvement**: record the human priority before showing the one proposed by the AI.
 
 ## Authors
 
-- **Ayoub LAAFAR**
-- **Kaoutar MENACERA**
+- **Ayoub LAAFAR**: conventional analysis of dataset 1, AI analysis and 32 validation decisions on dataset 2
+- **Kaoutar MENACERA**: AI analysis and 28 validation decisions on dataset 1, conventional analysis of dataset 2
+
+Joint work: requirements, laboratory setup, data collection, installation and testing, human reference.
 
 ## Academic context
 
